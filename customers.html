@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customers — WhatsApp OMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .customer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .cust-stat { text-align: center; padding: 14px; }
+    .cust-stat .val { font-family: var(--font-display); font-size: 28px; font-weight: 800; }
+    .cust-stat .lbl { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; }
+  </style>
+</head>
+<body>
+
+<div id="overlay" class="overlay"></div>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">💬</div>
+      <div class="logo-text">WA-OMS <span>Order Management</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="index.html"     class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="orders.html"    class="nav-item"><span class="nav-icon">📦</span> Orders <span class="nav-badge red">12</span></a>
+      <a href="chat.html"      class="nav-item"><span class="nav-icon">💬</span> WhatsApp Chat <span class="nav-badge">5</span></a>
+      <a href="products.html"  class="nav-item"><span class="nav-icon">🛍️</span> Products</a>
+      <a href="customers.html" class="nav-item active"><span class="nav-icon">👥</span> Customers</a>
+      <div class="nav-label">Analytics</div>
+      <a href="reports.html"  class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+      <a href="payments.html" class="nav-item"><span class="nav-icon">💳</span> Payments</a>
+      <div class="nav-label">Settings</div>
+      <a href="settings.html"  class="nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+      <a href="templates.html" class="nav-item"><span class="nav-icon">📝</span> WA Templates</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">H</div>
+        <div class="user-info"><div class="name">Haris</div><div class="role">Admin</div></div>
+        <div class="dots">⋯</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+
+    <header class="topbar">
+      <button class="icon-btn hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Customers <span>All registered customers</span></div>
+      <div class="topbar-search">
+        <span class="icon">🔍</span>
+        <input type="text" placeholder="Search by name or number…" />
+      </div>
+      <div class="topbar-actions">
+        <div class="icon-btn">🔔<span class="notif-dot"></span></div>
+        <button class="btn btn-primary" onclick="showToast('Add customer form','info')">➕ Add Customer</button>
+      </div>
+    </header>
+
+    <main class="page">
+
+      <!-- Overview -->
+      <div class="card fade-up" style="margin-bottom:20px;">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);divide-x:var(--border);">
+          <div class="cust-stat" style="border-right:1px solid var(--border);">
+            <div class="val" data-count="96" style="color:var(--wa-green);">0</div>
+            <div class="lbl">Total Customers</div>
+          </div>
+          <div class="cust-stat" style="border-right:1px solid var(--border);">
+            <div class="val" data-count="7" style="color:var(--accent-blue);">0</div>
+            <div class="lbl">New This Week</div>
+          </div>
+          <div class="cust-stat" style="border-right:1px solid var(--border);">
+            <div class="val" data-count="42" style="color:var(--accent-amber);">0</div>
+            <div class="lbl">Repeat Buyers</div>
+          </div>
+          <div class="cust-stat">
+            <div class="val" style="color:var(--accent-purple);">₨1,900</div>
+            <div class="lbl">Avg Order Value</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;">
+        <div class="tabs">
+          <button class="tab active">All</button>
+          <button class="tab">Loyal</button>
+          <button class="tab">New</button>
+          <button class="tab">Inactive</button>
+        </div>
+        <select class="form-control" style="width:150px;">
+          <option>All Cities</option>
+          <option>Bahawalpur</option>
+          <option>Lahore</option>
+          <option>Karachi</option>
+          <option>Multan</option>
+          <option>Islamabad</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="showToast('Broadcast to all customers','info')">📢 Broadcast</button>
+        <button class="btn btn-outline btn-sm">⬇ Export CSV</button>
+      </div>
+
+      <!-- Customer Cards Grid -->
+      <div class="customer-grid">
+
+        <!-- Customer Card Template -->
+        <div class="customer-card fade-up fade-up-1">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#f59e0b,#ef4444);">A</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Ayesha Khan</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 300 1234567 · Bahawalpur</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-green" style="font-size:10px;">Loyal</span>
+              <span style="font-size:11px;color:var(--text-secondary);">8 orders · ₨9,400</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;" onclick="showToast('Customer profile','info')">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card fade-up fade-up-2">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);">Z</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Zara Fatima</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 321 9876543 · Lahore</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-blue" style="font-size:10px;">New</span>
+              <span style="font-size:11px;color:var(--text-secondary);">1 order · ₨850</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card fade-up fade-up-3">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#25D366,#128C7E);">R</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Rehman Goods</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 333 1122334 · Multan</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-green" style="font-size:10px;">Loyal</span>
+              <span class="badge badge-purple" style="font-size:10px;">Wholesale</span>
+              <span style="font-size:11px;color:var(--text-secondary);">14 orders</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card fade-up fade-up-4">
+          <div class="avatar avatar-lg">N</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Nida Butt</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 301 5544332 · Islamabad</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-amber" style="font-size:10px;">Inactive</span>
+              <span style="font-size:11px;color:var(--text-secondary);">3 orders · ₨2,800</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#ef4444,#8b5cf6);">S</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Sara Ahmed</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 311 5566778 · Karachi</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-red" style="font-size:10px;">Cancelled</span>
+              <span style="font-size:11px;color:var(--text-secondary);">2 orders</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#3b82f6,#25D366);">F</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Fatima Malik</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 345 2233445 · Islamabad</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-green" style="font-size:10px;">Loyal</span>
+              <span style="font-size:11px;color:var(--text-secondary);">5 orders · ₨7,200</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#f59e0b,#25D366);">M</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Maryam Siddiqui</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 312 6677889 · Faisalabad</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-blue" style="font-size:10px;">New</span>
+              <span style="font-size:11px;color:var(--text-secondary);">1 order · ₨700</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+        <div class="customer-card">
+          <div class="avatar avatar-lg" style="background:linear-gradient(135deg,#8b5cf6,#ef4444);">U</div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:14px;">Umer Farooq</div>
+            <div style="font-size:12px;color:var(--text-muted);">+92 344 7788990 · Rawalpindi</div>
+            <div style="display:flex;gap:6px;margin-top:6px;">
+              <span class="badge badge-green" style="font-size:10px;">Loyal</span>
+              <span style="font-size:11px;color:var(--text-secondary);">6 orders · ₨8,100</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <a href="chat.html" class="btn btn-primary btn-sm" style="padding:6px 10px;">💬</a>
+            <button class="btn btn-outline btn-sm" style="padding:6px 10px;">👤</button>
+          </div>
+        </div>
+
+      </div><!-- /customer-grid -->
+
+      <!-- Pagination -->
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:20px;flex-wrap:wrap;gap:10px;">
+        <div style="font-size:13px;color:var(--text-muted);">Showing 1–8 of 96 customers</div>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-outline btn-sm">← Prev</button>
+          <button class="btn btn-primary btn-sm">1</button>
+          <button class="btn btn-outline btn-sm">2</button>
+          <button class="btn btn-outline btn-sm">3</button>
+          <button class="btn btn-outline btn-sm">Next →</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — WhatsApp OMS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="overlay" class="overlay"></div>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">💬</div>
+      <div class="logo-text">WA-OMS <span>Order Management</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="index.html"     class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      <a href="orders.html"    class="nav-item"><span class="nav-icon">📦</span> Orders <span class="nav-badge red">12</span></a>
+      <a href="chat.html"      class="nav-item"><span class="nav-icon">💬</span> WhatsApp Chat <span class="nav-badge">5</span></a>
+      <a href="products.html"  class="nav-item"><span class="nav-icon">🛍️</span> Products</a>
+      <a href="customers.html" class="nav-item"><span class="nav-icon">👥</span> Customers</a>
+      <div class="nav-label">Analytics</div>
+      <a href="reports.html"  class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+      <a href="payments.html" class="nav-item"><span class="nav-icon">💳</span> Payments</a>
+      <div class="nav-label">Settings</div>
+      <a href="settings.html"  class="nav-item active"><span class="nav-icon">⚙️</span> Settings</a>
+      <a href="templates.html" class="nav-item"><span class="nav-icon">📝</span> WA Templates</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">H</div>
+        <div class="user-info"><div class="name">Haris</div><div class="role">Admin</div></div>
+        <div class="dots">⋯</div>
+      </div>
+    </div>
+  </aside>
+  <div class="main-content">
+    <header class="topbar">
+      <button class="icon-btn hamburger" id="hamburger">☰</button>
+      <div class="topbar-title">Settings</div>
+    </header>
+    <main class="page">
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:20px;max-width:900px;">
+        <!-- Settings Menu -->
+        <div class="card" style="height:fit-content;">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <div class="nav-item active" style="cursor:pointer;border-radius:var(--radius-sm);">👤 Profile</div>
+            <div class="nav-item" style="cursor:pointer;">🔗 WhatsApp API</div>
+            <div class="nav-item" style="cursor:pointer;">🏪 Business Info</div>
+            <div class="nav-item" style="cursor:pointer;">💳 Payment Methods</div>
+            <div class="nav-item" style="cursor:pointer;">🚚 Delivery Settings</div>
+            <div class="nav-item" style="cursor:pointer;">🔔 Notifications</div>
+            <div class="nav-item" style="cursor:pointer;">🔒 Security</div>
+          </div>
+        </div>
+        <!-- Settings Panel -->
+        <div class="card">
+          <div class="section-title" style="margin-bottom:20px;">👤 Profile Settings</div>
+          <div class="form-group"><label class="form-label">Full Name</label><input type="text" class="form-control" value="Ch Muhammad Haris" /></div>
+          <div class="form-group"><label class="form-label">Business Name</label><input type="text" class="form-control" value="Haris Herbal" /></div>
+          <div class="form-group"><label class="form-label">WhatsApp Number</label><input type="text" class="form-control" value="+92 300 XXXXXXX" /></div>
+          <div class="form-group"><label class="form-label">City</label><input type="text" class="form-control" value="Bahawalpur, Pakistan" /></div>
+          <div class="form-group"><label class="form-label">Currency</label><select class="form-control"><option>PKR — Pakistani Rupee</option><option>USD</option></select></div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp API Status</label>
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius-sm);border:1px solid var(--border);">
+              <span class="live-dot"></span>
+              <span style="color:var(--wa-green);font-weight:600;">Connected</span>
+              <span style="color:var(--text-muted);font-size:12px;margin-left:4px;">· Last sync: 2 min ago</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Settings saved!','success')">💾 Save Changes</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
